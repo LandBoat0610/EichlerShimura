@@ -1,62 +1,87 @@
 # Two obstructions to an Eichler–Shimura statement over number fields
 
-[Read the paper (PDF, 20 pages)](./EichlerShimura.pdf) · [TeX source](./EichlerShimura.tex) · [Lean checks](./EichlerShimuraChecks.lean) · [中文版](./README.zh-CN.md)
+[Paper (PDF)](./EichlerShimura.pdf) · [TeX source](./EichlerShimura.tex) · [Lean checks](./EichlerShimuraChecks.lean) · [简体中文](./README.zh-CN.md)
 
-An abelian variety always has a rational point: its identity. Yet two formulations of an Eichler–Shimura-type conjecture predict **zero points** for a level-one example over $\mathbb Q(\sqrt{-5})$. This note explains how a boundary class passes the stated test for nontriviality, then shows why restricting to cusp forms alone does not fix the problem.
+*Research draft · 29 December 2026 · AI-generated · Not peer reviewed*
 
-> **Status:** AI-generated research draft, 29 December 2026. Not peer reviewed. The counterexamples concern the statements **as written**, not the classical Eichler–Shimura theorem or the usual conjecture for cuspidal forms with trivial central character. No priority claim is made.
+When does a rational weight-two Hecke eigensystem come from an elliptic curve or a quaternionic abelian surface? This note gives two counterexamples to formulations using ordinary cohomology. It then studies the corrected question for **cuspidal newforms with trivial central character**.
 
-## Which statement is being tested?
+| Result | Scope |
+| --- | --- |
+| [Two counterexamples](./EichlerShimura.tex#L101-L110) | **Unconditional.** A boundary system passes the stated nontriviality test. A cuspidal system fails the point-count formula for a different reason. |
+| [Dihedral newforms](./EichlerShimura.tex#L355-L364) | **Unconditional over every number field.** A singular modulus distinguishes the elliptic and quaternionic cases. |
+| [General newforms](./EichlerShimura.tex#L271-L294) | **Conditional on Hypothesis 5.1.** The deduction covers every number field, including all totally real fields. |
 
-- **Şengün–Siksek (2018),** [§2, footnote 1 and Conjecture 4.1](https://ems.press/content/serial-article-files/43465?nt=1), pp. 362–365. The published definition uses both signs; [arXiv v3](https://arxiv.org/html/1609.04458v3#S2) uses only the plus sign.
-- **Sahoo (2026),** [Definition 2.1 and the following paragraph](https://arxiv.org/html/2608.28117v2#S2.Thmthm1) and [Conjecture 2.8](https://arxiv.org/html/2608.28117v2#S2.Thmthm8). This restates Conjecture 4.1 with rationality explicit.
+## The corrected statement
 
-Both definitions start with Hecke operators on **ordinary cohomology**. The note assumes rational eigenvalues throughout and calls a system trivial if $a_v=\pm(q_v+1)$ at every good prime, with either sign allowed at each prime. Here $q_v$ is the size of the residue field $k_v$.
+Let $`K`$ be a number field and $`\pi`$ a **cuspidal** representation of $`\mathrm{GL}_2(\mathbb A_K)`$ of parallel weight two, with **trivial central character**, rational arithmetic Hecke eigenvalues $`a_v`$ and conductor $`\mathfrak n`$. Write $`q_v`$ for the size of the residue field $`k_v`$.
 
-For a nontrivial new system, the predicted point count is
+Under [Hypothesis 5.1](./EichlerShimura.tex#L274-L285), Theorem 5.2 gives a $`K`$-simple abelian variety $`A`$, unique up to $`K`$-isogeny. Its dimension $`d`$ is either one or two:
 
-$$
-\lvert B(k_v)\rvert=(1+q_v-a_v)^d.
-$$
+- **At least one real place:** $`A`$ is an elliptic curve.
+- **No real places:** $`A`$ is an elliptic curve or an abelian surface whose algebra $`\mathrm{End}_K^0(A)`$ is an indefinite quaternion division algebra over $`\mathbb Q`$.
 
-Here $d=1$ for an elliptic curve or $d=2$ for a fake elliptic curve (a simple abelian surface with indefinite quaternionic multiplication over the base field). Only the first alternative is allowed if the base field has a real place.
+In the unitary normalization of $`\pi`$, the conclusion is
 
-## Two tests of the formula
+```math
+\mathfrak f_A=\mathfrak n^d,\qquad L(A,s)=L(s-\tfrac12,\pi)^d.
+```
 
-**1. A boundary class passes the nontriviality test.** [Theorem 1.1 and Example 2.1](./EichlerShimura.tex#L101-L161) construct level-one systems from a nontrivial quadratic ideal class character $\chi$. Take $a_v=q_v+\chi(v)$ over $\mathbb Q(\sqrt{-5})$. At the prime of norm 2 the eigenvalue is 1, not $\pm3$. At the principal prime of norm 5 it is 6. The formula then predicts $(1+5-6)^d=0$, but the identity is always a rational point. Infinitely many principal primes give the same contradiction.
+The equality holds **factor by factor**, including at primes of bad reduction. In particular,
 
-**2. Cuspidality does not force trivial central character.** [The proof of Theorem 1.2](./EichlerShimura.tex#L196-L256) uses a rational cuspidal system over $\mathbb Q(\sqrt{-14})$ of level $(7)$ with nontrivial unramified quadratic central character. The note checks minimality across cohomological degrees. Let $G$ be the action of a norm-5 Frobenius on the proposed variety’s 3-adic Tate module. Extending the point-count identity by Chebotarev density would give $\det(1-G)=6^d$ and $\det(1-G^2)=16^d$. Since $1-G^2=(1-G)(1+G)$, the second determinant would have to be divisible by 3. It is not. No equality of Euler factors is assumed.
+```math
+\lvert A(k_v)\rvert=(1+q_v-a_v)^d \qquad (v\nmid\mathfrak n).
+```
 
-## What survives after changing the hypotheses?
+Even these point counts at almost all places determine the simple variety up to isogeny ([Lemma 5.5](./EichlerShimura.tex#L337-L342)).
 
-For **cuspidal** forms of parallel weight two with **trivial central character** and rational Hecke eigenvalues, the draft gives two results:
+**Totally real fields.** The same hypothesis yields [Freitas–Siksek, Conjecture 1](https://arxiv.org/html/1307.3162v3#Thmconj1) for rational Hilbert newforms with trivial character. It requires neither odd field degree nor a discrete-series component at a finite place (compare [Theorem 8](https://arxiv.org/html/1307.3162v3#Thmthm8)).
 
-- [Theorem 6.1](./EichlerShimura.tex#L355-L434) gives an unconditional argument in the **dihedral case** over arbitrary number fields. The elliptic alternative occurs exactly when the base field contains a singular modulus for the maximal order of the associated imaginary quadratic field.
-- [Theorem 5.2](./EichlerShimura.tex#L271-L294) is **conditional in general** on the Tate realization and local comparisons in Hypothesis 5.1. [Section 7](./EichlerShimura.tex#L441-L491) discusses a possible source of this input in [constantterm/gln](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), assuming the stated classical interpretations. Neither counterexample nor the dihedral argument depends on that project.
+**Dihedral forms.** For forms induced from a character of a quadratic extension, [Theorem 6.1](./EichlerShimura.tex#L355-L434) proves the required realization and local comparison directly. The elliptic case occurs exactly when $`K`$ contains a singular modulus for the maximal order of the associated imaginary quadratic field $`M`$: the $`j`$-invariant of an elliptic curve with full CM by $`\mathcal O_M`$.
 
-The examples do not refute a Fermat-type conclusion. [Corollary 4.3](./EichlerShimura.tex#L259-L269) explains why these particular obstructions are excluded by suitable residual hypotheses.
+## Why the hypotheses matter
 
-## Earlier work and a useful cross-check
+The note tests [Şengün–Siksek, Conjecture 4.1](https://doi.org/10.4171/CMH/437) and [Sahoo, Conjecture 2.8](https://arxiv.org/html/2608.28117v2#S2.Thmthm8) using their definitions on **ordinary cohomology**. Both examples have rational eigenvalues and survive the test that declares a system trivial when $`a_v=\pm(q_v+1)`$ at every good prime, even if the sign varies with $`v`$.
 
-- **Why impose rationality?** Without it, even the classical weight-two newform [LMFDB 23.2.a.a](https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/23/2/a/a/) gives an irrational value for $3-a_2$. Both examples in this draft survive the rationality requirement.
-- [Özman–Siksek, §7](https://arxiv.org/html/2003.11289v2#S7) describe the intended input as a cusp form. [Freitas–Siksek, Theorem 8](https://arxiv.org/html/1307.3162v3#Thmthm8) record known totally real cases. [Cremona et al., Theorem A and §8](https://arxiv.org/html/1907.12103v2#Thmtheorem1x1) treat trivial-character Bianchi examples.
-- For the boundary calculation, compare [Barrera Salazar–Palacios, Proposition 2.11](https://arxiv.org/html/2412.18045v1#S2.Thmtheorem11). For self-twists and quartic twists, see Cremona–Thalagoda–Yasaki, [Example 2.2](https://arxiv.org/html/2502.00141v2#S2.Thmtheorem2) and [§4.3](https://arxiv.org/html/2502.00141v2#S4.SS3).
-- **Do not confuse the twist with its starting form.** [LMFDB 2.0.56.1-49.1-a](https://www.lmfdb.org/ModularForm/GL2/ImaginaryQuadratic/2.0.56.1/49.1/a/) is the trivial-character CM base change, not the counterexample. At the prime over 2 it has eigenvalue $+1$. The order-four class character in §4.3 takes value $-1$ on that ideal class, so the twisted eigenvalue is $-1$.
+### 1. A boundary system can pass the test
+
+[Theorem 1.1 and Example 2.1](./EichlerShimura.tex#L101-L161) construct the level-one system $`a_v=q_v+\chi(v)`$ from any nontrivial quadratic ideal class character $`\chi`$. Over $`\mathbb Q(\sqrt{10})`$, the eigenvalue at the prime of norm 2 is 1, not $`\pm3`$. But the principal prime $`(7)`$ has norm 49 and eigenvalue 50. The formula predicts **zero points** over $`\mathbb F_{49}`$: $`1+49-50=0`$. Every elliptic curve has an identity point.
+
+Infinitely many principal primes give the same contradiction. This is not a counterexample to the Hilbert newform conjecture: the system comes from the boundary, not from a cusp form.
+
+### 2. A rational cusp form can have the wrong determinant
+
+[Theorem 1.2](./EichlerShimura.tex#L230-L256) constructs a cuspidal new system of level $`(7)`$ over $`\mathbb Q(\sqrt{-14})`$ with nontrivial unramified quadratic central character $`\eta`$. The Frobenius determinant is $`q_v\eta(v)`$, not always $`q_v`$.
+
+[Lemma 4.2](./EichlerShimura.tex#L205-L215) rules out even the point counts alone. By Chebotarev density, they would force a norm-5 Frobenius acting by $`G`$ on the proposed variety’s 3-adic Tate module to satisfy
+
+```math
+\det(1-G)=6^d,\qquad \det(1-G^2)=16^d.
+```
+
+The first determinant is divisible by 3, so the second must be too, since $`1-G^2=(1-G)(1+G)`$. It is not. This argument does not assume equality of Euler factors.
+
+[Corollary 4.3](./EichlerShimura.tex#L259-L269) explains why these examples do not by themselves refute the cited applications to Fermat-type equations.
+
+## What the general argument uses
+
+**The paper’s deduction.** Hypothesis 5.1 asks for two-dimensional Galois representations at two distinct auxiliary primes with the expected Frobenius polynomials almost everywhere. Only one needs to occur as an absolutely irreducible constituent of the Tate module of an abelian variety. Together the two local comparisons cover every finite place, including monodromy at bad primes. [Section 5](./EichlerShimura.tex#L296-L342) recovers the center of the endomorphism algebra from the Frobenius traces, uses a real place to rule out dimension two, and uses the Rosati involution to determine the quaternion algebra’s real type.
+
+**The external input.** [Proposition 7.1](./EichlerShimura.tex#L452-L491) derives Hypothesis 5.1 from two statements in the anonymous [constantterm/gln project, revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), **assuming the classical interpretations specified in §7**:
+
+- [Results.words](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L111-L120) relates the automorphic and local conventions.
+- [Results.weights_zero_one_iff_abelian_varieties](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L211-L221) supplies the [geometric correspondence](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19316-L19341) and [local comparisons](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L29333-L29385).
+
+The note does not independently establish this input for non-dihedral forms. The [upstream verification records](https://math.mit.edu/~drew/gln/) concern that Lean development. They do not verify its interpretation in classical mathematics or the proofs in this paper.
 
 ## Reproduce the checks
 
-The [standalone file](./EichlerShimuraChecks.lean) was checked with Lean 4.12.0. It imports only `Lean`. It checks a two-class model **after** the lattice count, a mod-3 contradiction for dimensions 1 and 2, and rank arithmetic. It does **not** formalize the main theorems.
+The [standalone Lean file](./EichlerShimuraChecks.lean) targets Lean 4.12.0. It checks the two-class model after the geometric lattice count, the mod-3 contradiction for dimensions 1 and 2, and the rank arithmetic. It does **not** formalize the main theorems. The paper uses XeLaTeX and Latin Modern fonts.
 
 ```sh
-lean --version
 lean EichlerShimuraChecks.lean
-```
-
-To rebuild the paper, use XeLaTeX with the Latin Modern fonts. The bibliography is included in the source.
-
-```sh
 xelatex -halt-on-error EichlerShimura.tex
 xelatex -halt-on-error EichlerShimura.tex
 ```
 
-Corrections and references to earlier results are welcome. Please identify the relevant statement, hypotheses and page or section.
+Corrections and references to earlier work are welcome. No claim of priority is made.
